@@ -1,0 +1,112 @@
+<!-- Criado por Marise Miranda | 2017.1 -->
+<!-- Adaptado por Matheus Matos | 2025.1 -->
+<!-- Adaptado por Maria Maia | 2025.9 -->
+
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maria's Machine</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        .container {
+            background-color: black;
+            background-size: cover;
+            color: #FFFFFF;
+            font-family: "IBM Plex Mono";
+            border-image: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .titulo {
+            font-family: "Roboto Mono", monospace;
+            color: rgb(185, 23, 235);
+
+        }
+
+        .conteudo {
+            margin-top: 2%;
+            padding: 90px;
+            border-radius: 70px;
+            background-image: url('./stars-oficial.gif');
+            height: 100%;
+            width: 40%;
+
+        }
+        
+    </style>
+</head>
+
+<body class="container">
+
+    <div class="conteudo">
+        <h1 class="titulo">Maria's Machine</h1>
+
+        <h3>Digite um número em Decimal:</h3>
+        <p>
+            <input id="demo1" oninput="converter()" type="text" placeholder="Ex.: 42">
+        </p>
+
+        <div id="div_resultado"></div>
+
+        <div>
+        <h3 class="titulo">Resultados:</h3>
+        
+        <p>
+           <h3 class="titulo">Somar:</h3>
+            <input oninput="somar()" placeholder="Ex.: 12" id="ipt_num1"> <b>+</b> <input oninput="somar()" placeholder="Ex.: 6" type="text" id="ipt_num2"> <b>=</b> <br> <br>
+            <div id="div_somar"></div>
+
+        </p>
+
+    </div>
+
+
+    <script>
+        function converter() {
+            var decimal = Number(demo1.value);
+            var demo2 = decimal.toString(8);
+            var demo3 = decimal.toString(16);
+            var demo4 = decimal.toString(2);
+
+            div_resultado.innerHTML = `<b>Decimal</b>: ${decimal} <br>
+            <b>Binário</b>: ${demo4} <br>
+            <b>Octal</b>: ${demo2} <br>
+            <b>Hexadecimal</b>: ${demo3} <br>`
+        }
+        function somar(){
+            var num1 = Number(ipt_num1.value)
+            var num2 = Number(ipt_num2.value)
+            var numD1 = num1.toString(10)
+            var numD2 = num2.toString(10)
+            var somaD = Number(numD1) + Number(numD2)
+            var somaB = somaD.toString(2)
+            var somaO = somaD.toString(8)
+            var somaH = somaD.toString(16)
+
+            div_somar.innerHTML = `<b>Decimal</b>: ${somaD} <br>
+            <b>Binário</b>: ${somaB} <br>
+            <b>Octal</b>: ${somaO} <br>
+            <b>Hexadecimal</b>: ${somaH} <br>`
+        }
+        function ir(){
+            var pagina1 = div_pag1
+            pagina1.display="block";
+        }
+        function voltar() {
+            var pagina2 = div_pag2.innerHTML
+            pagina2.display="none";
+        }
+    </script>
+</body>
+
+</html>
